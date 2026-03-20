@@ -1,12 +1,81 @@
 ---
-import Welcome from '../components/Welcome.astro'
 import Layout from '../layouts/Layout.astro'
-import '../styles/global.css'
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/public-layout/Header.astro'
+import Footer from '../components/public-layout/Footer.astro'
+import Navigation from '../components/Navigation.astro'
+import ProjectCard from '../components/ProjectCard.astro'
 ---
 
 <Layout>
-  <Welcome />
+  <Header />
+
+  <main
+    class='min-h-screen flex flex-col justify-start pt-32 px-8 md:px-24 lg:px-48 max-w-7xl mx-auto space-y-20 pb-32'
+  >
+    <!-- About Section -->
+    <section class='space-y-6'>
+      <div class='flex items-center gap-4 text-white/20'>
+        <span class='text-[10px] font-label tracking-[0.2em] uppercase'
+          >[SYSTEM_INIT]</span
+        >
+        <div class='h-px w-12 bg-outline-variant/20'></div>
+      </div>
+      <p
+        class='text-[1.75rem] md:text-[2.5rem] leading-tight font-light text-primary tracking-tight max-w-3xl'
+      >
+        I'm a frontend developer crafting <span
+          class='text-primary-container glow-sm'
+          >elegant digital interfaces</span
+        > through simplicity.
+      </p>
+      <div class='flex flex-wrap gap-8 pt-4'>
+        <a
+          class='text-white/60 hover:bg-primary-container hover:text-on-primary px-2 py-0.5 transition-all duration-150 lowercase text-[1rem]'
+          href='/contact'>--help</a
+        >
+        <a
+          class='text-white/60 hover:bg-primary-container hover:text-on-primary px-2 py-0.5 transition-all duration-150 lowercase text-[1rem]'
+          href='/projects'>--work</a
+        >
+        <a
+          class='text-white/60 hover:bg-primary-container hover:text-on-primary px-2 py-0.5 transition-all duration-150 lowercase text-[1rem]'
+          href='/'>--about</a
+        >
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class='space-y-12'>
+      <div class='flex items-center gap-4 text-white/20'>
+        <span class='text-[10px] font-label tracking-[0.2em] uppercase'
+          >[PROJECT_LOGS]</span
+        >
+        <div class='h-px w-12 bg-outline-variant/20'></div>
+      </div>
+      <div class='grid grid-cols-1 md:grid-cols-2 gap-y-16 gap-x-32'>
+        <ProjectCard
+          id='01'
+          date='2023.08.12'
+          title='Aether_OS'
+          description='Experimental browser-based operating system UI for spatial computing.'
+          image='https://lh3.googleusercontent.com/aida-public/AB6AXuCkNikAHKr8psHODBgD7YbINf5i5VOBQ_dai76j8l0yJOPHmtiZuPBqFugrULMKEtyHzcfTntA3dJ_-Px5P_R1fTbtq4OucwDEP5J_fBoBL_8LF_WJYqrJY5-GCuIYGOzZ6LXciDM4NQksGwo8MI6KSLnaMQqT1OMh6cCon0PKi7dHWuPNyOav0PkY8ZARlOP1qFNxiKDnootbzvUzq8Bf1q-X9SbgVzn23QxoTdJWkuWgftnBY4fihnT6LH5ZsnNDlwEWfTZ87Vio'
+          imageAlt='Abstract digital interface'
+          tags={['#react', '#webgl']}
+        />
+
+        <ProjectCard
+          id='02'
+          date='2024.01.05'
+          title='Krypton_V2'
+          description='High-frequency trading dashboard with real-time visualization nodes.'
+          image='https://lh3.googleusercontent.com/aida-public/AB6AXuD1ExkYwrFmNN5vX_1S6zDPJaCS_How8YIZ_fF8XVvi6WHqtQUOseFFGI2nHoIuTfvWXshODAEhZtI2l8jJMdC3l-Koz4iecofO0FnqEtEIIf_jJakNDgDzvOzULoMoXxMoDBSe7cvsbRA-jdy459JPsPtmyuZw-uWOpMCrrBI-_3K4VkUTl5KkIy2Hfh_HuxD_cchbIngqcTewk1Hx9_hwv6ydPOsYrDVjEuqu3ZJhF55UctVde_XObPE9obMntYCKnYlOFZVtDAQ'
+          imageAlt='Data visualization nodes'
+          tags={['#d3.js', '#rust']}
+        />
+      </div>
+    </section>
+  </main>
+
+  <Navigation />
+  <Footer />
 </Layout>

@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/public-layout/Header.astro'
+import Footer from '../components/public-layout/Footer.astro'
+import Navigation from '../components/Navigation.astro'
+---
+
+<Layout title='SYS_PORTFOLIO_V1.0 - Stack'>
+  <Header />
+
+  <main
+    class='min-h-screen flex flex-col justify-start pt-32 px-8 md:px-24 lg:px-48 max-w-7xl mx-auto space-y-20 pb-32'
+  >
+    <section class='space-y-6'>
+      <div class='flex items-center gap-4 text-white/20'>
+        <span class='text-[10px] font-label tracking-[0.2em] uppercase'
+          >[TECH_STACK]</span
+        >
+        <div class='h-px w-12 bg-outline-variant/20'></div>
+      </div>
+      <p
+        class='text-[1.75rem] md:text-[2.5rem] leading-tight font-light text-primary tracking-tight max-w-3xl'
+      >
+        Core modules and <span class='text-primary-container glow-sm'
+          >dependencies</span
+        > loaded.
+      </p>
+
+      <!-- Content Area -->
+      <div class='pt-8 text-white/60 leading-relaxed font-body'>
+        > /stack/modules.log loaded. Replace this section with your content.
+      </div>
+    </section>
+  </main>
+
+  <Navigation />
+  <Footer />
+</Layout>
