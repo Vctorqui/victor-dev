@@ -1,0 +1,142 @@
+---
+---
+
+<footer
+  class='fixed bottom-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#0E0E0E]'
+  id='cmd-footer'
+>
+  <div
+    class='flex items-center gap-3 relative cursor-text w-full max-w-lg'
+    id='cmd-container'
+  >
+    <span
+      class='text-primary-container-green font-bold glow-sm whitespace-nowrap'
+      >root@portfolio:~$</span
+    >
+    <div class='flex items-center flex-1 overflow-hidden min-h-6'>
+      <span id='cmd-display' class='text-white/80 font-body whitespace-pre'
+      ></span>
+      <span
+        class='w-2.5 h-5 bg-primary-container-green ml-1 cursor-blink shadow-[0_0_8px_#46F274]'
+        id='cmd-cursor'></span>
+    </div>
+    <!-- Hidden actual input -->
+    <input
+      id='cmd-input'
+      type='text'
+      class='absolute inset-0 opacity-0 cursor-text text-lg w-full h-full'
+      autocomplete='off'
+      spellcheck='false'
+      autofocus
+    />
+  </div>
+  <div
+    class='hidden md:flex gap-8 text-sm font-label uppercase tracking-widest text-white/40'
+  >
+    <span>LOC: <span id="user-loc">--</span></span>
+    <span>LAT: <span id="user-lat">--</span></span>
+    <span>LNG: <span id="user-lng">--</span></span>
+  </div>
+</footer>
+
+<script>
+  const input = document.getElementById('cmd-input') as HTMLInputElement
+  const display = document.getElementById('cmd-display')
+  const container = document.getElementById('cmd-container')
+
+  const locDisplay = document.getElementById('user-loc')
+  const latDisplay = document.getElementById('user-lat')
+  const lngDisplay = document.getElementById('user-lng')
+
+  if (locDisplay) {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
+      const parts = tz.split('/')
+      locDisplay.textContent = (parts[parts.length - 1] || 'UNKNOWN').replace(/_/g, ' ').toUpperCase()
+    } catch (e) {
+      locDisplay.textContent = 'UNKNOWN'
+    }
+  }
+
+  if (latDisplay && lngDisplay) {
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          latDisplay.textContent = position.coords.latitude.toFixed(4)
+          lngDisplay.textContent = position.coords.longitude.toFixed(4)
+        },
+        (error) => {
+          console.warn('Geolocation error:', error)
+          latDisplay.textContent = 'DENIED'
+          lngDisplay.textContent = 'DENIED'
+        }
+      )
+    } else {
+      latDisplay.textContent = 'UNAVAILABLE'
+      lngDisplay.textContent = 'UNAVAILABLE'
+    }
+  }
+
+  if (input && display && container) {
+    // Focus input when clicking anywhere on the container
+    container.addEventListener('click', () => {
+      input.focus()
+    })
+
+    input.addEventListener('input', () => {
+      display.textContent = input.value
+    })
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = input.value.trim().toLowerCase()
+        let target = ''
+
+        switch (cmd) {
+          case 'home':
+          case '--home':
+          case 'cd ~':
+            target = '/'
+            break
+          case 'projects':
+          case '--projects':
+          case 'work':
+          case '--work':
+            target = '/projects'
+            break
+          case 'stack':
+          case '--stack':
+            target = '/stack'
+            break
+          case 'contact':
+          case '--contact':
+          case 'help':
+          case '--help':
+            target = '/contact'
+            break
+          case '':
+            return
+          default:
+            break
+        }
+
+        if (target) {
+          window.location.href = target
+        } else {
+          // command not found error visually
+          display.textContent = `command not found: ${cmd}`
+          display.className = 'text-error font-body whitespace-pre'
+          input.disabled = true
+
+          setTimeout(() => {
+            input.disabled = false
+            input.value = ''
+            display.textContent = ''
+            display.className = 'text-white/80 font-body whitespace-pre'
+            input.focus()
+          }, 1500)
+        }
+      }
+    })
+  }
+</script>

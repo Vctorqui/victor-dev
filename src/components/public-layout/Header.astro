@@ -1,0 +1,54 @@
+---
+const memLoad = Math.floor(Math.random() * 100)
+---
+
+<header
+  class='fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#0E0E0E]'
+>
+  <div class='flex items-center gap-6'>
+    <span
+      class='text-primary-container-green font-bold font-headline uppercase tracking-widest text-sm'
+      >SYS_PORTFOLIO_V1.0</span
+    >
+    <div class='hidden md:flex gap-4'>
+      <span
+        class='material-symbols-outlined text-[14px] text-primary-container-green'
+        >terminal</span
+      >
+      <span class='material-symbols-outlined text-[14px] text-white/40'
+        >sensors</span
+      >
+      <span class='material-symbols-outlined text-[14px] text-white/40'
+        >memory</span
+      >
+    </div>
+  </div>
+  <div
+    class='flex items-center gap-8 font-label uppercase text-sm tracking-widest text-white/40'
+  >
+    <span>MEM_LOAD: {memLoad}%</span>
+    <span>STATUS: AVAILABLE [<span id="local-time-display">00:00:00</span>]</span>
+  </div>
+</header>
+
+<script>
+  const updateTime = () => {
+    const display = document.getElementById('local-time-display')
+    if (!display) return
+
+    const now = new Date()
+    const timeString = now.toLocaleTimeString('en-US', { hour12: false })
+    
+    let tzPrefix = 'UTC'
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
+      const parts = tz.split('/')
+      tzPrefix = (parts[parts.length - 1] || 'UTC').replace(/_/g, ' ').toUpperCase()
+    } catch (e) {}
+
+    display.textContent = `${tzPrefix}: ${timeString}`
+  }
+
+  updateTime()
+  setInterval(updateTime, 1000)
+</script>
