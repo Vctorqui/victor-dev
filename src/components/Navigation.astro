@@ -1,24 +1,53 @@
 ---
-const pathname = new URL(Astro.request.url).pathname;
-const currentPath = pathname;
-
 const navItems = [
-  { name: '--home', path: '/' },
-  { name: '--projects', path: '/projects' },
-  { name: '--stack', path: '/stack' },
-  { name: '--contact', path: '/contact' }
+  { name: '--home', path: '#home' },
+  { name: '--projects', path: '#projects' },
+  { name: '--stack', path: '#stack' },
+  { name: '--contact', path: '#contact' }
 ];
 ---
-<nav class="fixed bottom-24 left-0 w-full z-40 flex justify-start gap-8 px-8 flex-wrap">
+<nav class="fixed bottom-24 left-0 w-full z-40 flex justify-start gap-8 px-8 flex-wrap" id="main-nav">
   {navItems.map((item) => {
-    const isActive = item.path === '/' ? currentPath === '/' : currentPath.startsWith(item.path);
-    const activeClasses = "bg-[#69FF88] text-[#002108] px-2 py-0.5 font-['Space_Grotesk'] text-[1rem] lowercase tracking-[0.05em] transition-all duration-150";
-    const inactiveClasses = "text-white px-2 py-0.5 font-['Space_Grotesk'] text-[1rem] lowercase tracking-[0.05em] hover:bg-[#69FF88] hover:text-[#002108] transition-all duration-150";
-
     return (
-      <a class={isActive ? activeClasses : inactiveClasses} href={item.path}>
+      <a 
+        class="nav-link text-white px-2 py-0.5 font-['Space_Grotesk'] text-[1rem] lowercase tracking-[0.05em] hover:bg-[#69FF88] hover:text-[#002108] transition-all duration-150" 
+        href={item.path}
+        data-target={item.path.slice(1)}
+      >
         {item.name}
       </a>
     )
   })}
 </nav>
+
+<script>
+  const updateActiveLink = () => {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    let currentId = '';
+    
+    sections.forEach(section => {
+      const sectionTop = (section as HTMLElement).offsetTop;
+      if (window.scrollY >= (sectionTop - window.innerHeight / 3)) {
+        currentId = section.getAttribute('id') || '';
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('bg-[#69FF88]', 'text-[#002108]');
+      link.classList.add('text-white');
+      
+      if (link.getAttribute('data-target') === currentId) {
+        link.classList.add('bg-[#69FF88]', 'text-[#002108]');
+        link.classList.remove('text-white');
+      }
+    });
+  };
+
+  window.addEventListener('scroll', updateActiveLink);
+  window.addEventListener('resize', updateActiveLink);
+  
+  // Set initial active state
+  setTimeout(updateActiveLink, 100);
+</script>

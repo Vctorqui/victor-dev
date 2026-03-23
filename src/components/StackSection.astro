@@ -1,0 +1,24 @@
+---
+const stack = [
+  "JavaScript", "TypeScript", "React", "Next.js", "Astro", "TailwindCSS", "Node.js", "GraphQL", "Figma", "Git", "Docker"
+]
+---
+
+<section id="stack" class='min-h-[85vh] py-12 flex flex-col justify-center space-y-6'>
+  <div class='flex items-center gap-4 text-white/20'>
+    <span class='text-[10px] font-label tracking-[0.2em] uppercase'>[TECH_STACK]</span>
+    <div class='h-px w-12 bg-outline-variant/20'></div>
+  </div>
+  <p class='text-[1.75rem] md:text-[2.5rem] leading-tight font-light text-primary tracking-tight max-w-3xl mb-12'>
+    Core modules and <span class='text-primary-container glow-sm'>dependencies</span> loaded.
+  </p>
+
+  <!-- Content Area -->
+  <div class='pt-8 text-white/60 leading-relaxed font-body flex flex-wrap gap-4'>
+    {stack.map((tech) => (
+      <div class='px-6 py-3 border border-white/10 rounded tracking-widest uppercase text-sm font-label hover:border-[#69FF88] hover:text-[#69FF88] transition-colors duration-300 cursor-default'>
+        {tech}
+      </div>
+    ))}
+  </div>
+</section>

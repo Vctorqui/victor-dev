@@ -1,4 +1,5 @@
 ---
+
 ---
 
 <footer
@@ -11,7 +12,7 @@
   >
     <span
       class='text-primary-container-green font-bold glow-sm whitespace-nowrap'
-      >root@portfolio:~$</span
+      >root@portfolio-vic:~$</span
     >
     <div class='flex items-center flex-1 overflow-hidden min-h-6'>
       <span id='cmd-display' class='text-white/80 font-body whitespace-pre'
@@ -33,9 +34,9 @@
   <div
     class='hidden md:flex gap-8 text-sm font-label uppercase tracking-widest text-white/40'
   >
-    <span>LOC: <span id="user-loc">--</span></span>
-    <span>LAT: <span id="user-lat">--</span></span>
-    <span>LNG: <span id="user-lng">--</span></span>
+    <span>LOC: <span id='user-loc'>--</span></span>
+    <span>LAT: <span id='user-lat'>--</span></span>
+    <span>LNG: <span id='user-lng'>--</span></span>
   </div>
 </footer>
 
@@ -52,7 +53,9 @@
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
       const parts = tz.split('/')
-      locDisplay.textContent = (parts[parts.length - 1] || 'UNKNOWN').replace(/_/g, ' ').toUpperCase()
+      locDisplay.textContent = (parts[parts.length - 1] || 'UNKNOWN')
+        .replace(/_/g, ' ')
+        .toUpperCase()
     } catch (e) {
       locDisplay.textContent = 'UNKNOWN'
     }
@@ -69,7 +72,7 @@
           console.warn('Geolocation error:', error)
           latDisplay.textContent = 'DENIED'
           lngDisplay.textContent = 'DENIED'
-        }
+        },
       )
     } else {
       latDisplay.textContent = 'UNAVAILABLE'
@@ -96,23 +99,23 @@
           case 'home':
           case '--home':
           case 'cd ~':
-            target = '/'
+            target = '#home'
             break
           case 'projects':
           case '--projects':
           case 'work':
           case '--work':
-            target = '/projects'
+            target = '#projects'
             break
           case 'stack':
           case '--stack':
-            target = '/stack'
+            target = '#stack'
             break
           case 'contact':
           case '--contact':
           case 'help':
           case '--help':
-            target = '/contact'
+            target = '#contact'
             break
           case '':
             return

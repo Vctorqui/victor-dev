@@ -1,5 +1,6 @@
 ---
 const memLoad = Math.floor(Math.random() * 100)
+const SONG_NAME = 'Stupid Deep - Jon Bellion'
 ---
 
 <header
@@ -8,7 +9,7 @@ const memLoad = Math.floor(Math.random() * 100)
   <div class='flex items-center gap-6'>
     <span
       class='text-primary-container-green font-bold font-headline uppercase tracking-widest text-sm'
-      >SYS_PORTFOLIO_V1.0</span
+      >SYS_PORTFOLIO_VIC</span
     >
     <div class='hidden md:flex gap-4'>
       <span
@@ -27,7 +28,14 @@ const memLoad = Math.floor(Math.random() * 100)
     class='flex items-center gap-8 font-label uppercase text-sm tracking-widest text-white/40'
   >
     <span>MEM_LOAD: {memLoad}%</span>
-    <span>STATUS: AVAILABLE [<span id="local-time-display">00:00:00</span>]</span>
+    <span
+      >STATUS: AVAILABLE [<span id='local-time-display'>00:00:00</span>]</span
+    >
+    <span class='flex items-center gap-2'>
+      <span class='material-symbols-outlined text-[12px] text-white/40'
+        >music_note</span
+      > SONG: [{SONG_NAME}]
+    </span>
   </div>
 </header>
 
@@ -38,12 +46,14 @@ const memLoad = Math.floor(Math.random() * 100)
 
     const now = new Date()
     const timeString = now.toLocaleTimeString('en-US', { hour12: false })
-    
+
     let tzPrefix = 'UTC'
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
       const parts = tz.split('/')
-      tzPrefix = (parts[parts.length - 1] || 'UTC').replace(/_/g, ' ').toUpperCase()
+      tzPrefix = (parts[parts.length - 1] || 'UTC')
+        .replace(/_/g, ' ')
+        .toUpperCase()
     } catch (e) {}
 
     display.textContent = `${tzPrefix}: ${timeString}`
